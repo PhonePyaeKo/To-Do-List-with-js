@@ -13,17 +13,28 @@
     <ul id="todo"></ul>
 
     <script>
+        document.querySelector('input').onkeydown = e => {
+            if(e.key == "Enter"){
+                document.querySelector("button").onclick();
+            }
+        }
+
         document.querySelector("button").onclick = () => {
             let text = document.querySelector("input").value;
             if(text == "") return false;
 
+            createItem(text);
+
+            document.querySelector("input").value = "";
+            document.querySelector("input").focus();
+        }
+
+        function createItem(text)
+        {
             let li = document.createElement("li");
             li.textContent = text;
 
             document.querySelector("#todo").appendChild(li);
-
-            document.querySelector("input").value = "";
-            document.querySelector("input").focus();
         }
     </script>
 </body>
