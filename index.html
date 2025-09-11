@@ -21,6 +21,7 @@
         </div>
 
         <ul id="todo" class="list-group"></ul>
+        <ul id="done" class="list-group mt-4 opacity-50"></ul> 
     </div>
 
     <script>
@@ -47,9 +48,17 @@
             li.classList.add("list-group-item");
             li.textContent = text;
 
+            let check = document.createElement("span");
+            check.classList.add("fa-regular", "fa-square-check", "float-start", "me-2", "text-primary", "py-2");
+            check.onclick = () => {
+                check.classList.add("fa-solid", "fa-square-check", "float-start", "me-2", "text-primary", "py-2");
+                document.querySelector("#done").appendChild(li);
+            }
+            li.appendChild(check);
+
             let del = document.createElement("a");
             del.setAttribute("href","#");
-            del.classList.add("fa-solid", "fa-trash", "text-danger", "float-end");
+            del.classList.add("fa-solid", "fa-trash", "text-danger", "float-end", "py-2");
             del.onclick = () => {
                 li.remove();
             }
