@@ -13,6 +13,7 @@
     <ul id="todo"></ul>
 
     <script>
+
         document.querySelector('input').onkeydown = e => {
             if(e.key == "Enter"){
                 document.querySelector("button").onclick();
@@ -29,10 +30,18 @@
             document.querySelector("input").focus();
         }
 
-        function createItem(text)
-        {
+        function createItem(text) {
+
             let li = document.createElement("li");
             li.textContent = text;
+
+            let del = document.createElement("a");
+            del.setAttribute("href","#");
+            del.textContent =" Delete";
+            del.onclick = () => {
+                li.remove();
+            }
+            li.appendChild(del);
 
             document.querySelector("#todo").appendChild(li);
         }
