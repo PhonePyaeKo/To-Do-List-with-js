@@ -8,9 +8,20 @@
     <script src="https://kit.fontawesome.com/554ebdddc2.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <input type="text">
-    <button >Add</button>
-    <ul id="todo"></ul>
+    <nav class="navbar bg-dark navbar-dark">
+        <div class="container" style="max-width: 800px;">
+            <a href="#" class="navbar-brand">ToDoList</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px;">
+        <div class="input-group my-4">
+            <input type="text" class="form-control">
+            <button class="btn btn-dark">Add</button>
+        </div>
+
+        <ul id="todo" class="list-group"></ul>
+    </div>
 
     <script>
 
@@ -33,11 +44,12 @@
         function createItem(text) {
 
             let li = document.createElement("li");
+            li.classList.add("list-group-item");
             li.textContent = text;
 
             let del = document.createElement("a");
             del.setAttribute("href","#");
-            del.textContent =" Delete";
+            del.classList.add("fa-solid", "fa-trash", "text-danger", "float-end");
             del.onclick = () => {
                 li.remove();
             }
