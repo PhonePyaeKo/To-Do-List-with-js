@@ -10,7 +10,11 @@
 <body>
     <nav class="navbar bg-dark navbar-dark">
         <div class="container" style="max-width: 800px;">
-            <a href="#" class="navbar-brand">ToDoList</a>
+            <a href="#" class="navbar-brand">
+                ToDoList 
+                <span class="badge bg-danger ms-2" id="badgeDanger">0</span>
+                <span class="badge bg-success ms-2" id="badgeSuccess">0</span>
+            </a>
         </div>
     </nav>
 
@@ -25,6 +29,15 @@
     </div>
 
     <script>
+        function updateCount(){
+            document.querySelector("#badgeDanger").textContent =
+                document.querySelectorAll("#todo li").length;
+        }
+
+        function updateSuccess(){
+            document.querySelector("#badgeSuccess").textContent =
+                document.querySelectorAll("#done li").length;
+        }
 
         document.querySelector('input').onkeydown = e => {
             if(e.key == "Enter"){
@@ -37,6 +50,8 @@
             if(text == "") return false;
 
             createItem(text);
+            updateCount();
+            updateSuccess();
 
             document.querySelector("input").value = "";
             document.querySelector("input").focus();
@@ -53,6 +68,8 @@
             check.onclick = () => {
                 check.classList.add("fa-solid", "fa-square-check", "float-start", "me-2", "text-primary", "py-2");
                 document.querySelector("#done").appendChild(li);
+                updateCount();
+                updateSuccess();
             }
             li.appendChild(check);
 
@@ -61,6 +78,8 @@
             del.classList.add("fa-solid", "fa-trash", "text-danger", "float-end", "py-2");
             del.onclick = () => {
                 li.remove();
+                updateCount();
+                updateSuccess();
             }
             li.appendChild(del);
 
